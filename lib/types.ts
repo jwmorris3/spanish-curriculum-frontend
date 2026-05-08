@@ -1,10 +1,11 @@
-export type EriExpression =
-  | 'greeting'
-  | 'thinking'
-  | 'curious'
-  | 'eureka'
-  | 'prompting'
-  | 'celebrating'
+// Eri AI Tutor Expression Types
+export type EriExpression = 
+  | 'greeting' 
+  | 'thinking' 
+  | 'curious' 
+  | 'eureka' 
+  | 'prompting' 
+  | 'celebrating' 
   | 'excited'
 
 export interface EriExpressionRow {
@@ -14,6 +15,7 @@ export interface EriExpressionRow {
   image_url: string
 }
 
+// Background Types
 export interface Background {
   id: string
   context: string
@@ -22,6 +24,7 @@ export interface Background {
   is_default: boolean
 }
 
+// Topic Types
 export interface Topic {
   id: string
   name_en: string
@@ -32,12 +35,7 @@ export interface Topic {
   is_active: boolean
 }
 
-export interface StickerTheme {
-  id: string
-  name_en: string
-  name_es: string
-}
-
+// Sticker Types
 export interface Sticker {
   id: string
   theme_id: string
@@ -47,16 +45,8 @@ export interface Sticker {
   is_active: boolean
 }
 
-export interface StudentSticker {
+export interface StickerTheme {
   id: string
-  student_id: string
-  sticker_id: string
-  trigger_event_id: string
-  earned_at: string
-}
-
-export interface AIResponse {
-  message: string
-  eriExpression: EriExpression
-  [key: string]: unknown
+  name_en: string
+  name_es: string
 }
