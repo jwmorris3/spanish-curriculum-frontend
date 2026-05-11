@@ -60,3 +60,45 @@ export interface AIResponse {
   eriExpression: EriExpression
   [key: string]: unknown
 }
+
+export type LanguageMode = 'bilingual' | 'immersion'
+
+export type SessionStatus = 'idle' | 'connecting' | 'listening' | 'speaking' | 'error'
+
+export interface SessionParams {
+  adventureId: string
+  studentId: string
+  studentName: string
+  adventureTitle: string
+  sentencesSoFar: string[]
+  currentKeyWord: string
+  languageMode: LanguageMode
+}
+
+export interface Session {
+  id: string
+  student_id: string
+  adventure_id: string
+  language_mode: LanguageMode
+  started_at: string
+  ended_at: string | null
+  created_at: string
+}
+
+export interface Transcript {
+  id: string
+  session_id: string
+  speaker: 'eri' | 'student'
+  content: string
+  created_at: string
+}
+
+export interface AdventureSentence {
+  id: string
+  session_id: string
+  adventure_id: string
+  student_id: string
+  sentence_text: string
+  sentence_index: number
+  created_at: string
+}
